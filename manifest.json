@@ -1,16 +1,31 @@
 {
-  "name": "CONTORTUS",
+  "name": "CONTORTUS — зимний эфир",
   "short_name": "CONTORTUS",
-  "description": "Стример, создатель контента · Telegram, Kick, TikTok, Discord, Донат",
+  "description": "Все официальные ссылки Contortus в одной зимней визитке",
+  "lang": "ru",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#1C1335",
-  "theme_color": "#1C1335",
+  "background_color": "#071d26",
+  "theme_color": "#071d26",
   "icons": [
     {
-      "src": "video/avatar.jpg",
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

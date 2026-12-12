@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>lyink — Editor</title>
+  <title>CONTORTUS — Site Editor</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @font-face { font-family: 'Golos Text'; src: url('assets/fonts/golos-text-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 400 900; font-display: swap; }
+    @font-face { font-family: 'Golos Text'; src: url('assets/fonts/golos-text-cyrillic-wght-normal.woff2') format('woff2-variations'); font-weight: 400 900; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #1C1335;
-      --surface: #2A1A4A;
-      --surface-2: #34225E;
-      --surface-3: #3B1F5E;
-      --border: rgba(0, 210, 255, 0.22);
-      --border-focus: rgba(0, 210, 255, 0.55);
-      --text: #eaf2ff;
-      --text-2: #93a4c3;
-      --accent: #00D2FF;
-      --accent-hover: #2DE2E6;
-      --danger: #E32636;
+      --bg: #081a24;
+      --surface: #102a35;
+      --surface-2: #163642;
+      --surface-3: #214753;
+      --border: rgba(166, 211, 220, 0.18);
+      --border-focus: rgba(244, 201, 112, 0.68);
+      --text: #f1f8f8;
+      --text-2: #a5bec5;
+      --accent: #f4c970;
+      --accent-hover: #ffdc91;
+      --danger: #ff857d;
       --radius: 12px;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(900px 620px at 12% -8%, rgba(124, 58, 237, 0.28), transparent 60%),
-        radial-gradient(820px 640px at 92% 4%, rgba(167, 139, 250, 0.18), transparent 62%),
-        linear-gradient(180deg, #1C1335 0%, #241645 48%, #0F0A1E 100%);
+        radial-gradient(900px 620px at 12% -8%, rgba(48, 121, 127, 0.24), transparent 64%),
+        radial-gradient(720px 540px at 92% 4%, rgba(244, 201, 112, 0.07), transparent 64%),
+        linear-gradient(180deg, #081a24 0%, #0d2530 52%, #06161f 100%);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
@@ -106,12 +107,14 @@
       color: var(--text);
       font-size: 13px;
       font-family: inherit;
-      outline: none;
+      outline: 2px solid transparent; outline-offset: 2px;
       transition: border-color 0.15s;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
       border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(244, 201, 112, 0.13);
     }
+    .btn:focus-visible, .theme-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .field textarea { resize: vertical; min-height: 60px; }
     .field-row {
       display: grid;
@@ -133,16 +136,19 @@
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
     .btn:hover { background: var(--surface-3); border-color: var(--border-focus); }
+    .btn:disabled { opacity: .35; cursor: not-allowed; }
+    .btn-icon svg { width: 15px; height: 15px; }
+    .editor-preview-link { display: none; }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #1C1335;
-      box-shadow: 0 0 16px rgba(0, 210, 255, 0.35);
+      color: #102d38;
+      box-shadow: 0 8px 22px rgba(244, 201, 112, 0.16);
     }
-    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 0 22px rgba(0, 210, 255, 0.5); }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 10px 26px rgba(244, 201, 112, 0.24); }
     .btn-danger { color: var(--danger); }
     .btn-danger:hover { background: rgba(239,68,68,0.1); border-color: var(--danger); }
     .btn-sm { padding: 5px 10px; font-size: 11px; }
@@ -163,16 +169,19 @@
       border-radius: var(--radius);
       margin-bottom: 6px;
       cursor: grab;
-      transition: all 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
     }
     .link-item:hover { border-color: var(--border-focus); }
     .link-item.dragging { opacity: 0.5; }
-    .link-item.drag-over { border-color: var(--accent); background: rgba(0,210,255,0.08); box-shadow: 0 0 14px rgba(0,210,255,0.22); }
+    .link-item.drag-over { border-color: var(--accent); background: rgba(244,201,112,0.09); box-shadow: 0 0 14px rgba(244,201,112,0.18); }
     .link-drag {
+      display: inline-flex;
+      align-items: center;
       color: var(--text-2);
       cursor: grab;
       flex-shrink: 0;
     }
+    .link-drag svg { width: 18px; height: 18px; }
     .link-info { flex: 1; min-width: 0; }
     .link-info-title { font-size: 13px; font-weight: 500; }
     .link-info-url { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -221,18 +230,18 @@
       border-radius: var(--radius);
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
       font-size: 12px;
       font-weight: 500;
       font-family: inherit;
       color: var(--text);
     }
     .theme-option:hover { border-color: var(--border-focus); }
-    .theme-option.active { border-color: var(--accent); background: rgba(0,210,255,0.08); box-shadow: 0 0 14px rgba(0,210,255,0.22); }
+    .theme-option.active { border-color: var(--accent); background: rgba(244,201,112,0.09); box-shadow: 0 0 14px rgba(244,201,112,0.18); }
 
     /* Preview */
     .preview {
-      background: #0F0A1E;
+      background: #06161f;
       display: flex;
       align-items: flex-start;
       justify-content: center;
@@ -242,12 +251,12 @@
     .preview-frame {
       width: 375px;
       min-height: 700px;
-      border: 1px solid rgba(0, 210, 255, 0.32);
+      border: 1px solid rgba(166, 211, 220, 0.3);
       border-radius: 16px;
       overflow: hidden;
-      background: #1C1335;
+      background: #081a24;
       position: relative;
-      box-shadow: 0 0 28px rgba(0, 210, 255, 0.18);
+      box-shadow: 0 20px 54px rgba(0, 8, 14, 0.34);
     }
     .preview-frame iframe {
       width: 100%;
@@ -266,10 +275,11 @@
       justify-content: center;
       z-index: 100;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s, visibility 0s linear 0.2s;
     }
-    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-overlay.active { opacity: 1; visibility: visible; pointer-events: all; transition-delay: 0s; }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -294,8 +304,26 @@
 
     /* Responsive */
     @media (max-width: 800px) {
-      .layout { grid-template-columns: 1fr; }
-      .preview { display: none; }
+      body { height: auto; min-height: 100vh; overflow: auto; }
+      .layout { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100vh; }
+      .panel, .preview { min-width: 0; }
+      .panel { overflow: visible; padding: 20px 18px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .panel-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .panel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .panel-actions .btn { justify-content: center; min-height: 36px; padding: 7px 8px; }
+      .section-header { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+      .link-item { gap: 5px; padding: 8px 9px; }
+      .link-item .btn-icon { width: 32px; flex: 0 0 32px; padding: 0; }
+      .link-drag { display: none; }
+      .link-title { font-size: 12px; }
+      .grid-item-row { flex-wrap: wrap; gap: 8px; }
+      .grid-item-info { flex-basis: calc(100% - 44px); }
+      .theme-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .editor-preview-link { display: inline-flex; }
+      .preview { display: flex; min-height: calc(100svh - 12px); padding: 22px 0 34px; overflow: visible; scroll-margin-top: 12px; }
+      .preview-frame { width: min(375px, calc(100% - 32px)); height: 720px; min-height: 720px; }
+      .preview-frame iframe { height: 100%; min-height: 100%; }
+      .modal { width: calc(100% - 24px); padding: 20px; }
     }
   </style>
 </head>
@@ -305,11 +333,12 @@
   <!-- Left Panel: Editor -->
   <div class="panel" id="panel">
     <div class="panel-header">
-      <div class="panel-logo"><span>lyink</span> editor</div>
+      <div class="panel-logo"><span>CONTORTUS</span> editor</div>
       <div class="panel-actions">
-        <button class="btn btn-sm" onclick="importConfig()">Import</button>
-        <button class="btn btn-sm btn-primary" onclick="exportConfig()">Export JSON</button>
-        <button class="btn btn-sm" onclick="exportHTML()">Export HTML</button>
+        <button type="button" class="btn btn-sm" onclick="importConfig()">Import</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="exportConfig()">Export JSON</button>
+        <button type="button" class="btn btn-sm" onclick="exportHTML()">Export HTML</button>
+        <a class="btn btn-sm editor-preview-link" href="#live-preview">Preview</a>
       </div>
     </div>
 
@@ -324,7 +353,7 @@
       </div>
       <div class="field">
         <label>Bio</label>
-        <input type="text" id="cfg-bio" placeholder="Short bio" oninput="update()">
+        <textarea id="cfg-bio" placeholder="Short bio" oninput="update()"></textarea>
       </div>
       <div class="field">
         <label>Avatar URL</label>
@@ -375,9 +404,9 @@
         <span class="section-label">Theme</span>
       </div>
       <div class="theme-options">
-        <button class="theme-option active" data-theme="glass" onclick="setTheme('glass')">Glass</button>
-        <button class="theme-option" data-theme="solid" onclick="setTheme('solid')">Solid</button>
-        <button class="theme-option" data-theme="minimal" onclick="setTheme('minimal')">Minimal</button>
+        <button type="button" class="theme-option active" data-theme="glass" onclick="setTheme('glass')">Glass</button>
+        <button type="button" class="theme-option" data-theme="solid" onclick="setTheme('solid')">Solid</button>
+        <button type="button" class="theme-option" data-theme="minimal" onclick="setTheme('minimal')">Minimal</button>
       </div>
     </div>
 
@@ -385,7 +414,7 @@
     <div class="section">
       <div class="section-header">
         <span class="section-label">Links</span>
-        <button class="btn btn-sm" onclick="openLinkModal()">+ Add Link</button>
+        <button type="button" class="btn btn-sm" onclick="openLinkModal()">+ Add Link</button>
       </div>
       <div id="links-list"></div>
     </div>
@@ -394,7 +423,7 @@
     <div class="section">
       <div class="section-header">
         <span class="section-label">Sections</span>
-        <button class="btn btn-sm" onclick="openSectionModal()">+ Add Section</button>
+        <button type="button" class="btn btn-sm" onclick="openSectionModal()">+ Add Section</button>
       </div>
       <div id="sections-list"></div>
     </div>
@@ -416,9 +445,9 @@
   </div>
 
   <!-- Right Panel: Preview -->
-  <div class="preview">
+  <div class="preview" id="live-preview" tabindex="-1">
     <div class="preview-frame">
-      <iframe id="preview-iframe" src="index.html"></iframe>
+      <iframe id="preview-iframe" src="index.html" title="Live site preview"></iframe>
     </div>
   </div>
 </div>
@@ -469,8 +498,8 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn" onclick="closeLinkModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveLink()">Save</button>
+      <button type="button" class="btn" onclick="closeLinkModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="saveLink()">Save</button>
     </div>
   </div>
 </div>
@@ -491,8 +520,8 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn" onclick="closeSectionModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveSection()">Save</button>
+      <button type="button" class="btn" onclick="closeSectionModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="saveSection()">Save</button>
     </div>
   </div>
 </div>
@@ -524,8 +553,8 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn" onclick="closeGridItemModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveGridItem()">Save</button>
+      <button type="button" class="btn" onclick="closeGridItemModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="saveGridItem()">Save</button>
     </div>
   </div>
 </div>
@@ -539,8 +568,8 @@
       <textarea id="import-text" rows="12" style="font-family: monospace; font-size: 11px;"></textarea>
     </div>
     <div class="modal-actions">
-      <button class="btn" onclick="closeImportModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="doImport()">Import</button>
+      <button type="button" class="btn" onclick="closeImportModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="doImport()">Import</button>
     </div>
   </div>
 </div>
@@ -598,7 +627,9 @@
 
     const theme = config.theme || {};
     document.querySelectorAll('.theme-option').forEach(function(el) {
-      el.classList.toggle('active', el.dataset.theme === (theme.style || 'glass'));
+      const active = el.dataset.theme === (theme.style || 'glass');
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', String(active));
     });
 
     const seo = config.seo || {};
@@ -639,27 +670,23 @@
     localStorage.setItem('lyink-draft', JSON.stringify(config));
   }
 
-  let prevConfigBlobURL = null;
-  let prevPageBlobURL = null;
-
   function refreshPreview() {
     const iframe = document.getElementById('preview-iframe');
-    if (prevConfigBlobURL) URL.revokeObjectURL(prevConfigBlobURL);
-    const configBlob = new Blob([JSON.stringify(config)], { type: 'application/json' });
-    const configURL = URL.createObjectURL(configBlob);
-    prevConfigBlobURL = configURL;
-
-    const baseHref = window.location.href.replace(/[^/]*$/, '');
-    fetch('index.html').then(r => r.text()).then(function(html) {
-      let modified = html.replace('<head>', '<head><base href="' + baseHref + '">');
-      modified = modified.replace(
-        "fetch('config.json')",
-        "fetch('" + configURL + "')"
-      );
-      if (prevPageBlobURL) URL.revokeObjectURL(prevPageBlobURL);
-      const blob = new Blob([modified], { type: 'text/html' });
-      prevPageBlobURL = URL.createObjectURL(blob);
-      iframe.src = prevPageBlobURL;
+    if (!iframe) return;
+    try {
+      if (iframe.contentWindow && iframe.contentWindow.ContortusSite) {
+        iframe.contentWindow.ContortusSite.applyConfig(config);
+        return;
+      }
+    } catch (e) { /* Reload the same-origin preview below. */ }
+    if (iframe.dataset.previewLoading === 'true') return;
+    iframe.dataset.previewLoading = 'true';
+    iframe.addEventListener('load', function applyPreviewConfig() {
+      iframe.removeEventListener('load', applyPreviewConfig);
+      delete iframe.dataset.previewLoading;
+      if (iframe.contentWindow && iframe.contentWindow.ContortusSite) {
+        iframe.contentWindow.ContortusSite.applyConfig(config);
+      }
     });
   }
 
@@ -676,7 +703,9 @@
     config.theme = config.theme || {};
     config.theme.style = style;
     document.querySelectorAll('.theme-option').forEach(function(el) {
-      el.classList.toggle('active', el.dataset.theme === style);
+      const active = el.dataset.theme === style;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', String(active));
     });
     update();
   }
@@ -691,14 +720,16 @@
       el.draggable = true;
       el.dataset.index = i;
       el.innerHTML =
-        '<span class="link-drag">&#x2630;</span>' +
+        '<span class="link-drag" aria-hidden="true"><svg><use href="icons.svg#i-grip"></use></svg></span>' +
         '<div class="link-info">' +
           '<div class="link-info-title">' + escapeHTML(link.title) + '</div>' +
           '<div class="link-info-url">' + escapeHTML(link.url || (link.action ? 'modal: ' + link.action : '')) + '</div>' +
         '</div>' +
         '<div class="link-actions">' +
-          '<button class="btn btn-icon btn-sm" onclick="editLink(' + i + ')" title="Edit">&#9998;</button>' +
-          '<button class="btn btn-icon btn-sm btn-danger" onclick="deleteLink(' + i + ')" title="Delete">&times;</button>' +
+          '<button type="button" class="btn btn-icon btn-sm" onclick="moveLink(' + i + ',-1)" aria-label="Move link up" title="Move up"' + (i === 0 ? ' disabled' : '') + '><svg aria-hidden="true"><use href="icons.svg#i-chevron-up"></use></svg></button>' +
+          '<button type="button" class="btn btn-icon btn-sm" onclick="moveLink(' + i + ',1)" aria-label="Move link down" title="Move down"' + (i === config.links.length - 1 ? ' disabled' : '') + '><svg aria-hidden="true"><use href="icons.svg#i-arrow-down"></use></svg></button>' +
+          '<button type="button" class="btn btn-icon btn-sm" onclick="editLink(' + i + ')" aria-label="Edit link" title="Edit"><svg aria-hidden="true"><use href="icons.svg#i-edit"></use></svg></button>' +
+          '<button type="button" class="btn btn-icon btn-sm btn-danger" onclick="deleteLink(' + i + ')" aria-label="Delete link" title="Delete"><svg aria-hidden="true"><use href="icons.svg#i-close"></use></svg></button>' +
         '</div>';
 
       // Drag events
@@ -796,6 +827,19 @@
     update();
   }
 
+  function moveLink(index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= config.links.length) return;
+    const moved = config.links.splice(index, 1)[0];
+    config.links.splice(target, 0, moved);
+    renderLinksList();
+    update();
+    const row = document.querySelector('.link-item[data-index="' + target + '"]');
+    const nextButton = row && row.querySelector('button[aria-label="Move link ' + (delta < 0 ? 'up' : 'down') + '"]');
+    const focusTarget = nextButton && !nextButton.disabled ? nextButton : (row && row.querySelector('button[aria-label="Edit link"]'));
+    if (focusTarget) focusTarget.focus();
+  }
+
   function editLink(i) {
     openLinkModal(i);
   }
@@ -823,7 +867,7 @@
               '<div class="grid-item-name">' + escapeHTML(item.title) + '</div>' +
               (item.subtitle ? '<div class="grid-item-sub">' + escapeHTML(item.subtitle) + '</div>' : '') +
             '</div>' +
-            '<button class="btn btn-icon btn-sm btn-danger" onclick="deleteGridItem(' + si + ',' + ii + ')" title="Delete">&times;</button>' +
+            '<button type="button" class="btn btn-icon btn-sm btn-danger" onclick="deleteGridItem(' + si + ',' + ii + ')" aria-label="Delete item" title="Delete"><svg aria-hidden="true"><use href="icons.svg#i-close"></use></svg></button>' +
           '</div>';
       });
 
@@ -831,8 +875,8 @@
         '<div class="section-item-header">' +
           '<span class="section-item-title">' + escapeHTML(section.title || 'Section') + '</span>' +
           '<div style="display:flex;gap:4px">' +
-            '<button class="btn btn-sm" onclick="openGridItemModal(' + si + ')">+ Item</button>' +
-            '<button class="btn btn-icon btn-sm btn-danger" onclick="deleteSection(' + si + ')">&times;</button>' +
+            '<button type="button" class="btn btn-sm" onclick="openGridItemModal(' + si + ')">+ Item</button>' +
+            '<button type="button" class="btn btn-icon btn-sm btn-danger" onclick="deleteSection(' + si + ')" aria-label="Delete section" title="Delete section"><svg aria-hidden="true"><use href="icons.svg#i-close"></use></svg></button>' +
           '</div>' +
         '</div>' +
         itemsHTML;
@@ -909,39 +953,99 @@
     download('config.json', json, 'application/json');
   }
 
+  function scriptJSON(value) {
+    return JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  }
+
+  async function fetchTextAsset(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error('Cannot read ' + path);
+    return response.text();
+  }
+
+  async function fetchDataAsset(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error('Cannot read ' + path);
+    const blob = await response.blob();
+    return new Promise(function(resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function() { resolve(reader.result); };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
   async function exportHTML() {
     readForm();
+    const button = document.querySelector('button[onclick="exportHTML()"]');
+    if (button) { button.disabled = true; button.textContent = 'Packing…'; }
     try {
-      const [htmlRes, iconsRes] = await Promise.all([
-        fetch('index.html').then(r => r.text()),
-        fetch('icons.svg').then(r => r.text())
+      const textPaths = ['index.html', 'icons.svg', 'assets/css/animate.subset.css', 'assets/css/site.css', 'assets/js/app.js'];
+      const binaryPaths = [
+        'assets/fonts/russo-one-cyrillic-400-normal.woff2',
+        'assets/fonts/russo-one-latin-400-normal.woff2',
+        'assets/fonts/golos-text-cyrillic-wght-normal.woff2',
+        'assets/fonts/golos-text-latin-wght-normal.woff2',
+        'assets/art/frost-pattern.svg',
+        'assets/art/button-frost.svg',
+        'assets/images/contortus-avatar.webp',
+        'assets/icons/apple-touch-icon.png',
+        'video/avatar.jpg',
+        'favicon.svg'
+      ];
+      const [texts, binaries] = await Promise.all([
+        Promise.all(textPaths.map(fetchTextAsset)),
+        Promise.all(binaryPaths.map(async function(path) { return [path, await fetchDataAsset(path)]; }))
       ]);
+      let [html, icons, animateCSS, siteCSS, appJS] = texts;
+      const assets = Object.fromEntries(binaries);
 
-      // Embed config and icons inline
-      const configScript = '<script>window.__IDID_CONFIG__ = ' + JSON.stringify(config) + ';<\/script>';
-      const iconsEmbed = iconsRes;
+      Object.keys(assets).forEach(function(path) {
+        if (path.indexOf('assets/fonts/') === 0 || path.indexOf('assets/art/') === 0) {
+          const cssPath = path.replace(/^assets\//, '../');
+          const escapedPath = cssPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const cssUrl = new RegExp('url\\(\\s*(["\\\']?)' + escapedPath + '\\1\\s*\\)', 'g');
+          siteCSS = siteCSS.replace(cssUrl, function() { return 'url("' + assets[path] + '")'; });
+        }
+      });
 
-      let html = htmlRes;
-      // Replace fetch with embedded config
-      html = html.replace(
-        "fetch('config.json')",
-        "Promise.resolve({ json: () => window.__IDID_CONFIG__ })"
-      );
-      // Replace icon loading with embedded
-      html = html.replace(
-        '</head>',
-        configScript + '\n' + iconsEmbed + '\n</head>'
-      );
-      // Replace loadIcons to parse from embedded SVG
-      html = html.replace(
-        "const res = await fetch('icons.svg');",
-        "const res = { text: async () => document.querySelector('svg[style]').outerHTML };"
-      );
+      const embeddedAssets = { 'video/avatar.jpg': assets['video/avatar.jpg'], 'assets/images/contortus-avatar.webp': assets['assets/images/contortus-avatar.webp'] };
+      const customImages = [config.avatar, config.background && config.background.type === 'image' ? config.background.src : ''];
+      (config.links || []).forEach(function(link) { if (link && link.iconImg) customImages.push(link.iconImg); });
+      (config.sections || []).forEach(function(section) {
+        (section.items || []).forEach(function(item) { if (item && item.iconImg) customImages.push(item.iconImg); });
+      });
+      for (const imagePath of customImages) {
+        if (!imagePath || /^(data:|https?:\/\/)/i.test(imagePath) || embeddedAssets[imagePath]) continue;
+        embeddedAssets[imagePath] = assets[imagePath] || await fetchDataAsset(imagePath);
+      }
+      const bootstrap = '<script>window.__IDID_CONFIG__ = ' + scriptJSON(config) + ';window.__IDID_ASSETS__ = ' + scriptJSON(embeddedAssets) + ';<\/script>';
+      const inlineStyles = `<style>\n${animateCSS}\n${siteCSS}\n</style>`;
+      const inlineSprite = icons.replace('<svg xmlns="http://www.w3.org/2000/svg">', '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">');
+      const appScriptTag = '<script src="assets/js/app.js" defer><' + '/script>';
 
-      download('index.html', html, 'text/html');
+      html = html
+        .replace(/\s*<link rel="preload"[^>]*>/g, '')
+        .replace(/\s*<link rel="stylesheet"[^>]*>/g, '')
+        .replace(/\s*<link rel="manifest"[^>]*>/g, '')
+        .replace('src="assets/images/contortus-avatar.webp"', 'src="' + assets['assets/images/contortus-avatar.webp'] + '"')
+        .replace('src="video/avatar.jpg"', 'src="' + assets['video/avatar.jpg'] + '"')
+        .replace('href="assets/icons/apple-touch-icon.png"', 'href="' + assets['assets/icons/apple-touch-icon.png'] + '"')
+        .replace('href="favicon.svg"', 'href="' + assets['favicon.svg'] + '"')
+        .replace(/icons\.svg#/g, '#')
+        .replace('</head>', bootstrap + '\n' + inlineStyles + '\n</head>')
+        .replace('<body>', '<body>\n' + inlineSprite)
+        .replace(appScriptTag, function() {
+          const safeJS = appJS.replace(/icons\.svg#/g, '#').replace(/<\/script/gi, '<\\/script');
+          return `<script>\n${safeJS}\n<\/script>`;
+        });
+
+      download('contortus-winter.html', html, 'text/html');
     } catch(e) {
       console.error('Export failed:', e);
-      alert('Export failed. Make sure index.html and icons.svg are accessible.');
+      alert('Export failed. Open the editor through your web server so all site assets can be read.');
+    } finally {
+      if (button) { button.disabled = false; button.textContent = 'Export HTML'; }
     }
   }
 
@@ -973,10 +1077,13 @@
   function download(filename, content, type) {
     const blob = new Blob([content], { type: type });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+    a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1200);
   }
 
   function escapeHTML(str) {
@@ -985,6 +1092,68 @@
     return div.innerHTML;
   }
 
+  function setupEditorAccessibility() {
+    document.querySelectorAll('.field').forEach(function(field, index) {
+      const label = field.querySelector('label');
+      const control = field.querySelector('input, select, textarea');
+      if (!label || !control) return;
+      if (!control.id) control.id = 'editor-field-' + index;
+      label.htmlFor = control.id;
+    });
+    document.querySelectorAll('.theme-option').forEach(function(button) {
+      button.setAttribute('aria-pressed', String(button.classList.contains('active')));
+    });
+
+    const triggers = new WeakMap();
+    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay, index) {
+      const dialog = overlay.querySelector('.modal');
+      const title = dialog.querySelector('.modal-title');
+      if (!title.id) title.id = 'editor-dialog-title-' + index;
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', title.id);
+      let wasOpen = false;
+      new MutationObserver(function() {
+        const open = overlay.classList.contains('active');
+        if (open && !wasOpen) {
+          triggers.set(overlay, document.activeElement);
+          requestAnimationFrame(function() {
+            const first = dialog.querySelector('input, select, textarea, button');
+            if (first) first.focus({ preventScroll: true });
+          });
+        } else if (!open && wasOpen) {
+          const trigger = triggers.get(overlay);
+          const fallback = document.querySelector('.panel-actions .btn');
+          if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
+          else if (fallback) fallback.focus({ preventScroll: true });
+        }
+        wasOpen = open;
+      }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+      overlay.addEventListener('click', function(event) {
+        if (event.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('keydown', function(event) {
+      const overlay = document.querySelector('.modal-overlay.active');
+      if (!overlay) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        overlay.classList.remove('active');
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = Array.from(overlay.querySelectorAll(focusableSelector)).filter(function(el) { return el.getClientRects().length > 0; });
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+  }
+
+  setupEditorAccessibility();
   init();
 </script>
 

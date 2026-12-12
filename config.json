@@ -1,8 +1,12 @@
 {
   "name": "CONTORTUS",
   "bio": "Стример · Создатель контента",
-  "avatar": "video/avatar.jpg",
-  "tags": ["Roblox", "CS2", "Minecraft"],
+  "avatar": "assets/images/contortus-avatar.webp",
+  "tags": [
+    "Roblox",
+    "CS2",
+    "Minecraft"
+  ],
   "links": [
     {
       "title": "Telegram",
@@ -48,7 +52,7 @@
     }
   ],
   "seo": {
-    "title": "CONTORTUS — Официальные ссылки",
-    "description": "Стример, создатель контента · Telegram, Kick, TikTok, Discord, Донат"
+    "title": "CONTORTUS — официальные ссылки",
+    "description": "Все официальные ссылки Contortus: стримы на Kick, Telegram, клипы в TikTok, Discord и промокод на робуксы."
   }
 }
