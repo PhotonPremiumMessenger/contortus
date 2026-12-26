@@ -2,23 +2,12 @@
   "name": "CONTORTUS",
   "bio": "Стример · Создатель контента",
   "avatar": "assets/images/contortus-avatar.webp",
-  "tags": [
-    "Roblox",
-    "CS2",
-    "Minecraft"
-  ],
   "links": [
     {
       "title": "Telegram",
       "subtitle": "@contortus · Канал и анонсы",
       "url": "https://telegram.me/contortus",
       "icon": "telegram"
-    },
-    {
-      "title": "Kick",
-      "subtitle": "contortuszxc · Прямые эфиры",
-      "url": "https://kick.com/contortuszxc",
-      "icon": "kick"
     },
     {
       "title": "TikTok",
@@ -33,18 +22,6 @@
       "icon": "donate"
     },
     {
-      "title": "Discord",
-      "subtitle": "discord.gg/dXWbdSPgP · Комьюнити",
-      "url": "https://discord.gg/dXWbdSPgP",
-      "icon": "discord"
-    },
-    {
-      "title": "Обо мне",
-      "subtitle": "Кто я такой",
-      "action": "about",
-      "icon": "about"
-    },
-    {
       "title": "Контакты",
       "subtitle": "Связь и почта",
       "action": "contacts",
@@ -53,6 +30,6 @@
   ],
   "seo": {
     "title": "CONTORTUS — официальные ссылки",
-    "description": "Все официальные ссылки Contortus: стримы на Kick, Telegram, клипы в TikTok, Discord и промокод на робуксы."
+    "description": "Все официальные ссылки Contortus: Telegram, клипы в TikTok, донат и промокод на робуксы."
   }
 }
