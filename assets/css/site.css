@@ -156,9 +156,9 @@
     --shadow-link-hover: 0 11px 24px rgba(45, 87, 83, .12), 0 0 0 1px rgba(151, 102, 23, .05);
     --focus: #8a5b0d;
     --telegram: #267c92;
-      --tiktok: #6c5697;
+    --tiktok: #6c5697;
     --donate: #a84744;
-    }
+  }
 }
 
 html {
@@ -502,6 +502,25 @@ button { color: inherit; }
   text-wrap: pretty;
 }
 .profile-bio[hidden] { display: none; }
+
+.links { display: flex; flex-direction: column; gap: 8px; }
+.link-btn {
+  --platform: var(--gold);
+  position: relative;
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 11px;
+  overflow: hidden;
+  border: 1px solid var(--link-border);
+  border-radius: var(--radius-link);
+  background-color: var(--link-bg);
+  box-shadow: var(--shadow-link);
+  color: var(--text);
+  transition: transform .22s var(--ease-out), background-color .2s ease, border-color .2s ease, box-shadow .22s ease;
+}
 .link-btn__snow {
   position: absolute;
   top: -1px;
